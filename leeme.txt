@@ -1,0 +1,129 @@
+1. Crear el entorno virtual
+python -m venv .venv
+
+2. Activar el entorno virtual
+.venv\Scripts\activate
+
+3. Instalar los paquetes
+pip install -r requirements.txt
+django
+djangorestframework
+django-cors-headers
+djangorestframework-simplejwt
+
+4. Crear la carpeta api-serie y luego crear un nuevo proyecto
+django-admin startproject app api-serie
+
+5. Ingresar a la carpeta del proyecto api-serie
+cd api-serie
+
+6. Levantar el servidor de desarrollo
+python manage.py runserver
+
+7. Crea una aplicación
+python manage.py startapp series
+
+8. Registar las aplicaciones creadas en el archivo settings.py
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',
+    'rest_framework_simplejwt',
+    'corsheaders',
+    'series'
+]
+
+9. Ejecutar las migraciones
+python manage.py migrate
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+10. Crear un usuario administrador
+python manage.py createsuperuser
+username:admin
+email address: admin@mail.com
+password: codigo2025
+11. Definir los modelos, generar las migraciones, luego ejecutarlas
+python manage.py makemigrations
+python manage.py migrate
+
+12. Registar los modelos en el archivo series/admin.py
+
+from django.contrib import admin
+from .models import Categoria, Serie
+
+# Register your models here.
+admin.site.register(Categoria)
+admin.site.register(Serie)
+
+13. Desarrollar los siguiente endpoints:
+
+api/v1/categorias/          [GET]   => Muestra el listado de las categorías
+api/v1/categorias/<int:id>  [GET]   => Muestra el detalle de una categoría
+api/v1/categorias/          [POST]  => Guardar una categoría
+api/v1/categorias/<int:id>  [PUT]   => Actualizar una categoría
+api/v1/categorias/<int:id>  [DELETE]=> Eliminar una categoría
+
+api/v1/categorias/<int:id>/series/ [GET]   => Muestra el listado de series por categorías
+
+api/v1/series/             [GET]   => Muestra el listado de las series
+api/v1/series/<int:id>     [GET]   => Muestra el detalle de una series
+api/v1/series/             [POST]  => Guardar una series
+api/v1/series/<int:id>     [PUT]   => Actualizar una series
+api/v1/series/<int:id>     [DELETE]=> Eliminar una series
+
+Clase2
+1. Crear el entorno virtual
+python -m venv .venv
+http://127.0.0.1:8000/api/v1/series/
+2. Activar el entorno virtual
+.venv\Scripts\activate
+
+3. Instalar los paquetes
+pip install -r requirements.txt
+
+4. Ingresar a la carpeta del proyecto
+cd api-serie
+
+5. Agregar la configuración de REST_FRAMEWORK y SIMPLE_JWT en settings.py
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=240),
+}
+
+6. Crea una aplicación
+python manage.py startapp autenticacion
+
+7. Desde el administrador web, crear 2 usuarios:
+http://127.0.0.1:8000/admin/
+kmendoza/codigo2025
+plinares/codigo2025
+
+8. Generar las migraciones
+python manage.py makemigrations
+
+9. Ejecutar las migraciones
+python manage.py migrate
+
+10. Levantar el proyecto
+python manage.py runserver
+
+11. Configurar CORS
+postgresql://
+reporte_bd_user:ZuTJlasISpjnlFNgzfeBnO6vyDEPut2i
+@dpg-d20k9vripnbc73cu9ta0-a.oregon-postgres.render.com/reporte_bd
